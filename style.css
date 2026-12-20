@@ -1,0 +1,283 @@
+/* AIDRG Foundation International – site styles
+   Colors come from the logo: navy, green and gold. */
+
+:root {
+  --navy: #03265c;
+  --green: #048520;
+  --gold: #e8aa04;
+  --gold-bright: #ffd23f;
+  --gold-deep: #f2a900;
+  --white: #ffffff;
+  --paper: #fefefe; /* exactly the logo's background, so the logo blends in */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--navy);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Logo (welcome image) ---------- */
+
+.site-header {
+  padding: 1.5rem 1.25rem 0.5rem;
+  background: var(--paper);
+}
+
+.site-header h1 {
+  margin: 0;
+}
+
+.logo {
+  display: block;
+  width: min(100%, 540px);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* ---------- Navy band: welcome, donate, social ---------- */
+
+.band {
+  flex: 1;
+  margin-top: 6px; /* room for the green rim */
+  padding: 4rem 1.25rem 2rem;
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  /* gentle arch with a green rim, like the swoosh in the logo */
+  border-radius: 50% 50% 0 0 / 56px 56px 0 0;
+  box-shadow: 0 -6px 0 var(--green);
+}
+
+/* Welcome in several languages */
+
+.greetings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.1rem 2.25rem;
+  max-width: 820px;
+  margin: 0 auto 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.greetings li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.greetings .word {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 3.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.greetings .lang {
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Donate button */
+
+.donate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 1.15rem 2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+  color: var(--navy);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+.donate svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.donate:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.donate:active {
+  transform: scale(0.99);
+}
+
+.donate:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 14px 30px -12px rgba(0, 0, 0, 0.55),
+      0 0 0 0 rgba(255, 210, 63, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 14px 30px -12px rgba(0, 0, 0, 0.55),
+      0 0 0 16px rgba(255, 210, 63, 0);
+  }
+}
+
+.secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.secure svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+/* Social buttons */
+
+.social {
+  max-width: 600px;
+  margin: 2.75rem auto 0;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.social h2 {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.social ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.social-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.social-btn:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--navy);
+  transform: translateY(-2px);
+}
+
+.social-btn:hover svg {
+  fill: var(--brand);
+}
+
+.social-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.instagram { --brand: #e4405f; }
+.tiktok    { --brand: #000000; }
+.youtube   { --brand: #ff0000; }
+
+/* ---------- Footer ---------- */
+
+footer {
+  padding: 1.5rem 1rem 2rem;
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 520px) {
+  .site-header {
+    padding: 1rem 1rem 0.25rem;
+  }
+
+  .band {
+    padding: 3.25rem 1rem 1.75rem;
+    border-radius: 50% 50% 0 0 / 32px 32px 0 0;
+  }
+
+  .greetings {
+    gap: 0.9rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .donate {
+    font-size: 1.4rem;
+  }
+
+  .social ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respect visitors who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+  .donate,
+  .social-btn {
+    animation: none;
+    transition: none;
+  }
+}
