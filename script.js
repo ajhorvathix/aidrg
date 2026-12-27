@@ -66,18 +66,17 @@
   }
 })();
 
-/* Photo reel and large view (Activities page) */
+/* Photo reel arrows (Activities page) */
 (function () {
   "use strict";
 
   var reel = document.querySelector(".reel");
-  if (!reel) {
+  var prevArrow = document.querySelector(".reel-prev");
+  var nextArrow = document.querySelector(".reel-next");
+  if (!reel || !prevArrow || !nextArrow) {
     return;
   }
 
-  var links = Array.prototype.slice.call(reel.querySelectorAll(".reel-item"));
-  var prevArrow = document.querySelector(".reel-prev");
-  var nextArrow = document.querySelector(".reel-next");
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var motion = calm ? "auto" : "smooth";
 
@@ -106,28 +105,34 @@
     if (atEnd) { setArrow(nextArrow, false, prevArrow); }
   }
 
-  if (prevArrow && nextArrow) {
-    prevArrow.addEventListener("click", function () {
-      reel.scrollBy({ left: -reel.clientWidth * 0.8, behavior: motion });
-    });
-    nextArrow.addEventListener("click", function () {
-      reel.scrollBy({ left: reel.clientWidth * 0.8, behavior: motion });
-    });
-    reel.addEventListener("scroll", updateArrows, { passive: true });
-    window.addEventListener("resize", updateArrows);
-    window.addEventListener("load", updateArrows);
-    updateArrows();
-  }
+  prevArrow.addEventListener("click", function () {
+    reel.scrollBy({ left: -reel.clientWidth * 0.8, behavior: motion });
+  });
+  nextArrow.addEventListener("click", function () {
+    reel.scrollBy({ left: reel.clientWidth * 0.8, behavior: motion });
+  });
+  reel.addEventListener("scroll", updateArrows, { passive: true });
+  window.addEventListener("resize", updateArrows);
+  window.addEventListener("load", updateArrows);
+  updateArrows();
+})();
 
-  // ----- Large view: click a photo to see it over the whole screen -----
+/* Large view for photos: the Activities reel and the About Us panels.
+   Every list with class "gallery" gets it, and each list is its own set of photos. */
+(function () {
+  "use strict";
 
   var box = document.querySelector(".lightbox");
-  if (!box || typeof box.showModal !== "function") {
-    return; // very old browsers simply open the photo file instead
+  var galleries = document.querySelectorAll(".gallery");
+  if (!box || !galleries.length || typeof box.showModal !== "function") {
+    return; // without it, clicking a photo simply opens the photo file
   }
 
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var motion = calm ? "auto" : "smooth";
   var big = box.querySelector(".lightbox-img");
   var counter = box.querySelector(".lightbox-count");
+  var links = []; // the photos of the set being viewed
   var current = 0;
 
   function show(index) {
@@ -142,11 +147,15 @@
     });
   }
 
-  links.forEach(function (link, index) {
-    link.addEventListener("click", function (event) {
-      event.preventDefault();
-      show(index);
-      box.showModal();
+  Array.prototype.forEach.call(galleries, function (gallery) {
+    var set = Array.prototype.slice.call(gallery.querySelectorAll("a"));
+    set.forEach(function (link, index) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        links = set;
+        show(index);
+        box.showModal();
+      });
     });
   });
 
@@ -194,9 +203,12 @@
     }
   });
 
-  // On closing, return to the last photo viewed in the reel
+  // On closing, return to the last photo viewed
   box.addEventListener("close", function () {
     var link = links[current];
+    if (!link) {
+      return;
+    }
     link.focus({ preventScroll: true });
     link.scrollIntoView({ block: "nearest", inline: "nearest", behavior: motion });
   });

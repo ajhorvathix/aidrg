@@ -70,19 +70,55 @@
         <h1 class="page-title">About Us</h1>
         <p class="page-intro"><strong>AIDRG Foundation International Ltd</strong>: Aid for Development and Resilience of Vulnerable People, based in Kampala, Uganda.</p>
 
-        <div class="cards cards-2">
+        <!-- PHOTO PANELS: six photos under each heading; click one to see it large.
+             Large photos are in images/about, smaller copies for the panels in images/about/thumbs.
+             "pos-top" keeps the top of a picture in view (for pictures with a headline at the top). -->
+        <div class="cards cards-stack">
           <section class="card">
             <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></span>
             <h2>Our Vision</h2>
             <p class="lead">A world where every vulnerable person lives with dignity, hope, equal opportunity and the ability to reach their full potential.</p>
+            <ul class="photo-grid gallery" aria-label="Our Vision photos">
+              <li><a class="gallery-item pos-top" href="images/about/vision-01.jpg"><img src="images/about/thumbs/vision-01.jpg" alt="AJ+ graphic in French: &ldquo;Since 1994, eastern DRC, the Kivu region in particular, has been the scene of massacres, rapes and the displacement of millions of people. But why?&rdquo; over a photo of a crowd of women and men." width="600" height="750" loading="lazy"></a></li>
+              <li><a class="gallery-item" href="images/about/vision-02.jpg"><img src="images/about/thumbs/vision-02.jpg" alt="An elderly woman and man carry their belongings along a road." width="600" height="450" loading="lazy"></a></li>
+              <li><a class="gallery-item" href="images/about/vision-03.jpg"><img src="images/about/thumbs/vision-03.jpg" alt="A boy and an elderly woman carry heavy loads as families flee." width="600" height="450" loading="lazy"></a></li>
+              <li><a class="gallery-item" href="images/about/vision-04.jpg"><img src="images/about/thumbs/vision-04.jpg" alt="Families shelter under tarpaulins and tents in a crowded camp." width="600" height="1067" loading="lazy"></a></li>
+              <li><a class="gallery-item" href="images/about/vision-05.jpg"><img src="images/about/thumbs/vision-05.jpg" alt="Church leaders hand out sacks of food in front of a crowd." width="600" height="343" loading="lazy"></a></li>
+              <li><a class="gallery-item" href="images/about/vision-06.jpg"><img src="images/about/thumbs/vision-06.jpg" alt="People carry their belongings through a town; a woman has a baby on her back." width="600" height="450" loading="lazy"></a></li>
+            </ul>
+            <p class="panel-hint">Click or tap a photo to enlarge it.</p>
           </section>
 
           <section class="card">
             <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg></span>
             <h2>Our Mission</h2>
             <p class="lead">To empower vulnerable communities, including refugees, orphans, widows and persons with disabilities (PWDs), through emergency relief and skills development, enabling them to live with dignity and equal opportunity.</p>
+            <ul class="photo-grid gallery" aria-label="Our Mission photos">
+              <li><a class="gallery-item" href="images/about/mission-01.jpg"><img src="images/about/thumbs/mission-01.jpg" alt="Tents spread across a dry plain at a camp for displaced people." width="600" height="450" loading="lazy"></a></li>
+              <li><a class="gallery-item pos-top" href="images/about/mission-02.jpg"><img src="images/about/thumbs/mission-02.jpg" alt="Graphic titled &ldquo;Why they flee&rdquo; from @teamcongo.rdc, about families forced from their homes by armed violence around Uvira in eastern Congo." width="600" height="750" loading="lazy"></a></li>
+              <li><a class="gallery-item" href="images/about/mission-03.jpg"><img src="images/about/thumbs/mission-03.jpg" alt="A nurse gives medicine to a young child held by his mother in a clinic tent." width="600" height="450" loading="lazy"></a></li>
+              <li><a class="gallery-item" href="images/about/mission-04.jpg"><img src="images/about/thumbs/mission-04.jpg" alt="Families with small children walk along a road carrying their belongings." width="600" height="450" loading="lazy"></a></li>
+              <li><a class="gallery-item" href="images/about/mission-05.jpg"><img src="images/about/thumbs/mission-05.jpg" alt="Families carry bundles on their heads as they walk along a road." width="600" height="271" loading="lazy"></a></li>
+              <li><a class="gallery-item pos-top" href="images/about/mission-06.jpg"><img src="images/about/thumbs/mission-06.jpg" alt="Graphic from @teamcongo.rdc: &ldquo;Look at their faces. We call them displaced. But they have names, and lives they had to leave behind.&rdquo; A man and a woman carrying a child walk toward the camera." width="600" height="750" loading="lazy"></a></li>
+            </ul>
+            <p class="panel-hint">Click or tap a photo to enlarge it.</p>
           </section>
         </div>
+
+        <!-- LARGE VIEW: opens over the page when a photo in a panel is clicked -->
+        <dialog class="lightbox" aria-label="Enlarged photo">
+          <img class="lightbox-img" src="images/about/vision-01.jpg" alt="" loading="lazy">
+          <p class="lightbox-count" aria-live="polite"></p>
+          <button class="lightbox-btn lightbox-close" type="button" aria-label="Close">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+          <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          <button class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </button>
+        </dialog>
       </main>
 
       <footer>
