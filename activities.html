@@ -68,34 +68,119 @@
 
       <main class="band" id="content">
         <h1 class="page-title">Our Activities</h1>
-        <p class="page-intro">The areas where we work with vulnerable communities.</p>
+        <p class="page-intro">The areas where we work with vulnerable communities in Uganda and the Democratic Republic of the Congo (DRC).</p>
 
+        <!-- ACTIVITY TILES: a tile with data-detail="..." opens the "learn more" window with that id (below).
+             To give another tile a window: turn its <div class="tile"> into a button like the others
+             and copy one of the <dialog class="detail"> blocks with a new id. -->
         <ul class="tiles">
-          <li class="tile">
-            <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>
-            Education
+          <li>
+            <button class="tile tile-more" type="button" data-detail="detail-education" aria-haspopup="dialog">
+              <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>
+              <span class="tile-text">
+                <span class="tile-title">Education</span>
+                <span class="tile-hint"><span class="hint-mouse">Click to learn more</span><span class="hint-touch">Tap to learn more</span> <span aria-hidden="true">&rsaquo;</span></span>
+              </span>
+            </button>
           </li>
-          <li class="tile">
-            <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></span>
-            Food and Emergency Relief
+          <li>
+            <button class="tile tile-more" type="button" data-detail="detail-food" aria-haspopup="dialog">
+              <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></span>
+              <span class="tile-text">
+                <span class="tile-title">Food and Emergency Relief</span>
+                <span class="tile-hint"><span class="hint-mouse">Click to learn more</span><span class="hint-touch">Tap to learn more</span> <span aria-hidden="true">&rsaquo;</span></span>
+              </span>
+            </button>
           </li>
-          <li class="tile">
-            <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
-            Women and Youth Empowerment
+          <li>
+            <div class="tile">
+              <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
+              <span class="tile-text"><span class="tile-title">Women and Youth Empowerment</span></span>
+            </div>
           </li>
-          <li class="tile">
-            <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 9.3V4h-3v2.6L12 3 2 12h3v8h5v-6h4v6h5v-8h3l-3-2.7zm-9 .7c0-1.1.9-2 2-2s2 .9 2 2h-4z"/></svg></span>
-            Support for Refugees and Displaced People
+          <li>
+            <div class="tile">
+              <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 9.3V4h-3v2.6L12 3 2 12h3v8h5v-6h4v6h5v-8h3l-3-2.7zm-9 .7c0-1.1.9-2 2-2s2 .9 2 2h-4z"/></svg></span>
+              <span class="tile-text"><span class="tile-title">Support for Refugees and Displaced People</span></span>
+            </div>
           </li>
-          <li class="tile">
-            <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg></span>
-            Community Development
+          <li>
+            <div class="tile">
+              <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg></span>
+              <span class="tile-text"><span class="tile-title">Community Development</span></span>
+            </div>
           </li>
-          <li class="tile">
-            <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/><path fill="#ffd23f" transform="translate(7.2 6.6) scale(.4)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
-            Child Protection and Welfare
+          <li>
+            <div class="tile">
+              <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/><path fill="#ffd23f" transform="translate(7.2 6.6) scale(.4)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+              <span class="tile-text"><span class="tile-title">Child Protection and Welfare</span></span>
+            </div>
+          </li>
+          <li>
+            <button class="tile tile-more" type="button" data-detail="detail-elderly" aria-haspopup="dialog">
+              <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 11h4v11H1zm15-7.75C16.65 2.49 17.66 2 18.7 2 20.55 2 22 3.45 22 5.3c0 2.27-2.91 4.9-6 7.7-3.09-2.81-6-5.44-6-7.7C10 3.45 11.45 2 13.3 2c1.04 0 2.05.49 2.7 1.25zM20 17h-7l-2.09-.73.33-.94L13 16h2.82c.65 0 1.18-.53 1.18-1.18 0-.49-.31-.93-.77-1.11L8.97 11H7v9.02L14 22l8-3c-.01-1.1-.89-2-2-2z"/></svg></span>
+              <span class="tile-text">
+                <span class="tile-title">Support for Elderly People</span>
+                <span class="tile-hint"><span class="hint-mouse">Click to learn more</span><span class="hint-touch">Tap to learn more</span> <span aria-hidden="true">&rsaquo;</span></span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="tile tile-more" type="button" data-detail="detail-ebola" aria-haspopup="dialog">
+              <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg></span>
+              <span class="tile-text">
+                <span class="tile-title">Ebola Awareness in Ituri, DRC</span>
+                <span class="tile-hint"><span class="hint-mouse">Click to learn more</span><span class="hint-touch">Tap to learn more</span> <span aria-hidden="true">&rsaquo;</span></span>
+              </span>
+            </button>
           </li>
         </ul>
+
+        <!-- "LEARN MORE" WINDOWS: each opens over the greyed-out page when its tile is clicked.
+             Texts come from the foundation's fundraising appeal. -->
+        <dialog class="detail" id="detail-education" aria-labelledby="detail-education-title">
+          <div class="detail-box">
+            <button class="detail-close" type="button" aria-label="Close">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+            <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>
+            <h2 id="detail-education-title">Education</h2>
+            <p><strong>Education support for orphans and vulnerable children.</strong> We help refugee children, orphans, and other vulnerable children access education by providing school supplies, including schoolbags, notebooks, pens, and other educational materials. We believe every child deserves an opportunity to learn and build a better future.</p>
+          </div>
+        </dialog>
+
+        <dialog class="detail" id="detail-food" aria-labelledby="detail-food-title">
+          <div class="detail-box">
+            <button class="detail-close" type="button" aria-label="Close">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+            <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></span>
+            <h2 id="detail-food-title">Food and Emergency Relief</h2>
+            <p><strong>Emergency food assistance for refugees in Uganda.</strong> We support refugees and vulnerable families by helping address emergency food needs and other essential challenges they face in daily life.</p>
+          </div>
+        </dialog>
+
+        <dialog class="detail" id="detail-elderly" aria-labelledby="detail-elderly-title">
+          <div class="detail-box">
+            <button class="detail-close" type="button" aria-label="Close">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+            <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 11h4v11H1zm15-7.75C16.65 2.49 17.66 2 18.7 2 20.55 2 22 3.45 22 5.3c0 2.27-2.91 4.9-6 7.7-3.09-2.81-6-5.44-6-7.7C10 3.45 11.45 2 13.3 2c1.04 0 2.05.49 2.7 1.25zM20 17h-7l-2.09-.73.33-.94L13 16h2.82c.65 0 1.18-.53 1.18-1.18 0-.49-.31-.93-.77-1.11L8.97 11H7v9.02L14 22l8-3c-.01-1.1-.89-2-2-2z"/></svg></span>
+            <h2 id="detail-elderly-title">Support for Elderly People</h2>
+            <p><strong>Support for elderly people.</strong> We provide limited financial assistance to some elderly people, including people aged approximately 65 to 75 and older, who struggle to pay rent. For some beneficiaries, our organization contributes approximately $20 toward monthly rent.</p>
+          </div>
+        </dialog>
+
+        <dialog class="detail" id="detail-ebola" aria-labelledby="detail-ebola-title">
+          <div class="detail-box">
+            <button class="detail-close" type="button" aria-label="Close">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+            <span class="icon-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg></span>
+            <h2 id="detail-ebola-title">Ebola Awareness in Ituri, DRC</h2>
+            <p><strong>Ebola awareness and community mobilization in Ituri, DRC.</strong> In Bunia, Ituri Province, we participate in community mobilization and awareness activities related to Ebola, encouraging people to learn about prevention and follow appropriate public-health guidance.</p>
+          </div>
+        </dialog>
 
         <!-- PHOTO REEL: scroll sideways; click a photo to see it large.
              Large photos are in images/gallery, smaller copies for the reel in images/gallery/thumbs. -->

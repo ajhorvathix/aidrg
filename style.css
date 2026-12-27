@@ -595,35 +595,236 @@ body.menu-open {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
-  max-width: 960px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 
+.tiles > li {
+  display: flex;
+}
+
 .tile {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   gap: 0.9rem;
+  margin: 0;
   padding: 1.75rem 1.25rem;
   border: 1.5px solid rgba(255, 255, 255, 0.18);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font-family: inherit;
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.35;
+  text-align: center;
 }
 
 .tile .icon-badge {
   margin: 0;
 }
 
+.tile-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Tiles that open a "learn more" window: the hint appears on hover */
+
+.tile-hint {
+  font-size: 0.85rem;
+  color: var(--gold-bright);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.hint-touch {
+  display: none;
+}
+
+.js .tile-more {
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.js .tile-more:focus-visible {
+  border-color: var(--gold);
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.js .tile-more:focus-visible .tile-hint {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .js .tile-more:hover {
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+  }
+
+  .js .tile-more:hover .tile-hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Phones and tablets have no hover, so there the hint always shows */
+@media (hover: none) {
+  .tile-hint {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hint-mouse {
+    display: none;
+  }
+
+  .hint-touch {
+    display: inline;
+  }
+}
+
 @media (min-width: 1180px) {
-  .tiles,
+  .tiles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
   .cards-3 {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* "Learn more" window: a white box over the greyed-out page */
+
+.detail {
+  width: min(92vw, 560px);
+  max-width: none;
+  max-height: 88vh;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--navy);
+  text-align: left;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+}
+
+.detail::backdrop {
+  background: rgba(15, 20, 32, 0.6);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.detail[open] {
+  animation: detail-in 0.18s ease-out;
+}
+
+.detail[open]::backdrop {
+  animation: fade-in 0.18s ease-out;
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The box fills the window, so a click on the window itself means the grey area outside */
+.detail-box {
+  position: relative;
+  padding: 2.25rem 2rem 2rem;
+}
+
+.detail .icon-badge {
+  margin-bottom: 0.9rem;
+}
+
+.detail h2 {
+  margin: 0 0 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.detail p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: #1d2b4f;
+}
+
+.detail-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #eef1f7;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.detail-close svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.detail-close:hover {
+  background: #dce3ef;
+}
+
+.detail-close:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Without JavaScript the windows can't open: hide the hints and
+   show the texts as white boxes under the tiles instead */
+html:not(.js) .tile-hint,
+html:not(.js) .detail-close {
+  display: none;
+}
+
+html:not(.js) .detail {
+  position: static;
+  display: block;
+  width: auto;
+  max-width: 760px;
+  max-height: none;
+  margin: 1.25rem auto 0;
+  box-shadow: none;
 }
 
 /* Photo reel: a ribbon of photos that scrolls sideways (Activities page) */
@@ -748,7 +949,8 @@ body.menu-open {
 
 /* Large view of a photo, over the whole screen */
 
-body.lightbox-open {
+/* Page can't scroll behind an open photo or "learn more" window */
+body:has(dialog[open]) {
   overflow: hidden;
 }
 
@@ -1002,6 +1204,19 @@ footer p {
     text-align: left;
   }
 
+  .tile-text {
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .detail-box {
+    padding: 1.75rem 1.4rem 1.5rem;
+  }
+
+  .detail h2 {
+    font-size: 1.4rem;
+  }
+
   /* Large view on phones: photo edge to edge, arrows at the bottom */
   .lightbox-img {
     max-width: 100vw;
@@ -1031,6 +1246,11 @@ footer p {
   .reel-item,
   .reel-arrow,
   .lightbox-btn,
+  .tile-hint,
+  .detail-close,
+  .js .tile-more,
+  .detail[open],
+  .detail[open]::backdrop,
   .js .sidebar,
   .js .sidebar.is-open {
     animation: none;

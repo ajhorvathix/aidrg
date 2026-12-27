@@ -147,7 +147,6 @@
       event.preventDefault();
       show(index);
       box.showModal();
-      document.body.classList.add("lightbox-open");
     });
   });
 
@@ -197,9 +196,47 @@
 
   // On closing, return to the last photo viewed in the reel
   box.addEventListener("close", function () {
-    document.body.classList.remove("lightbox-open");
     var link = links[current];
     link.focus({ preventScroll: true });
     link.scrollIntoView({ block: "nearest", inline: "nearest", behavior: motion });
+  });
+})();
+
+/* "Learn more" windows for the activity tiles (Activities page) */
+(function () {
+  "use strict";
+
+  // A tile with data-detail="some-id" opens the <dialog id="some-id">
+  var tiles = document.querySelectorAll("[data-detail]");
+  Array.prototype.forEach.call(tiles, function (tile) {
+    var dialog = document.getElementById(tile.getAttribute("data-detail"));
+    if (!dialog || typeof dialog.showModal !== "function") {
+      return;
+    }
+    tile.addEventListener("click", function () {
+      dialog.showModal();
+    });
+  });
+
+  var dialogs = document.querySelectorAll(".detail");
+  Array.prototype.forEach.call(dialogs, function (dialog) {
+    var closeButton = dialog.querySelector(".detail-close");
+    if (closeButton) {
+      closeButton.addEventListener("click", function () {
+        dialog.close();
+      });
+    }
+
+    // The white box fills the window, so a click that lands on the window
+    // itself is a click on the grey area outside the box: close it.
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    // The Escape key also closes it (built into the browser), and focus
+    // goes back to the tile that opened it. The page is locked while any
+    // window is open by a rule in style.css (body:has(dialog[open])).
   });
 })();
