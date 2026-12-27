@@ -96,6 +96,57 @@
             Child Protection and Welfare
           </li>
         </ul>
+
+        <!-- PHOTO REEL: scroll sideways; click a photo to see it large.
+             Large photos are in images/gallery, smaller copies for the reel in images/gallery/thumbs. -->
+        <section class="photos" aria-labelledby="photos-heading">
+          <h2 id="photos-heading">Our work in pictures</h2>
+          <p class="photos-hint">Scroll sideways to see more photos. Click or tap any photo to enlarge it.</p>
+          <div class="reel-wrap">
+            <button class="reel-arrow reel-prev" type="button" aria-label="Scroll photos left" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <ul class="reel">
+              <li><a class="reel-item" href="images/gallery/photo-01.jpg"><img src="images/gallery/thumbs/photo-01.jpg" alt="A volunteer in an AIDRG T-shirt hands a bag of supplies to a woman." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-02.jpg"><img src="images/gallery/thumbs/photo-02.jpg" alt="A volunteer hands a sack of supplies to a woman in a football shirt." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-03.jpg"><img src="images/gallery/thumbs/photo-03.jpg" alt="An older woman smiles as she receives laundry soap and a bag of supplies." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-04.jpg"><img src="images/gallery/thumbs/photo-04.jpg" alt="A young man holds laundry soap and a bag of supplies next to a volunteer." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-05.jpg"><img src="images/gallery/thumbs/photo-05.jpg" alt="A woman puts laundry soap into her sack of supplies." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-06.jpg"><img src="images/gallery/thumbs/photo-06.jpg" alt="A woman in a green striped dress receives laundry soap and a sack of supplies." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-07.jpg"><img src="images/gallery/thumbs/photo-07.jpg" alt="A woman carrying a baby on her back fills her sack with supplies." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-08.jpg"><img src="images/gallery/thumbs/photo-08.jpg" alt="A volunteer hands a bag of supplies to a woman carrying a baby." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-09.jpg"><img src="images/gallery/thumbs/photo-09.jpg" alt="A volunteer stands with a woman in a football shirt and her sack of supplies." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-10.jpg"><img src="images/gallery/thumbs/photo-10.jpg" alt="A woman collects laundry soap and a bag of supplies from a volunteer." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-11.jpg"><img src="images/gallery/thumbs/photo-11.jpg" alt="An older woman packs laundry soap into her bag of supplies." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-12.jpg"><img src="images/gallery/thumbs/photo-12.jpg" alt="A smiling woman holds her sack of supplies next to a volunteer." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-13.jpg"><img src="images/gallery/thumbs/photo-13.jpg" alt="A woman in a green striped dress holds laundry soap as a volunteer passes her a sack." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-14.jpg"><img src="images/gallery/thumbs/photo-14.jpg" alt="A woman in a grey cap receives a bag of supplies from a volunteer." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-15.jpg"><img src="images/gallery/thumbs/photo-15.jpg" alt="A young woman in a pink top looks at her laundry soap as a volunteer hands her a bag." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-16.jpg"><img src="images/gallery/thumbs/photo-16.jpg" alt="A volunteer hands a bag of supplies to an older woman in a headscarf." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-17.jpg"><img src="images/gallery/thumbs/photo-17.jpg" alt="A woman holds laundry soap and a bag of supplies beside a volunteer." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-18.jpg"><img src="images/gallery/thumbs/photo-18.jpg" alt="A woman in a grey cap collects laundry soap and a bag of supplies." width="337" height="600" loading="lazy"></a></li>
+              <li><a class="reel-item" href="images/gallery/photo-19.jpg"><img src="images/gallery/thumbs/photo-19.jpg" alt="A young woman receives a sack of supplies from a volunteer." width="337" height="600" loading="lazy"></a></li>
+            </ul>
+            <button class="reel-arrow reel-next" type="button" aria-label="Scroll photos right" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- LARGE VIEW: opens over the page when a photo in the reel is clicked -->
+        <dialog class="lightbox" aria-label="Enlarged photo">
+          <img class="lightbox-img" src="images/gallery/photo-01.jpg" alt="" width="607" height="1080" loading="lazy">
+          <p class="lightbox-count" aria-live="polite"></p>
+          <button class="lightbox-btn lightbox-close" type="button" aria-label="Close">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+          <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          <button class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </button>
+        </dialog>
       </main>
 
       <footer>
