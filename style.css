@@ -400,10 +400,11 @@ body.menu-open {
 /* Social buttons */
 
 .social {
-  max-width: 600px;
+  max-width: 720px;
   margin: 2.75rem auto 0;
   padding-top: 2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
+  container-type: inline-size;
 }
 
 .social h2 {
@@ -417,11 +418,18 @@ body.menu-open {
 
 .social ul {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Four buttons in a row need about 640px; with less room they sit two by two */
+@container (max-width: 639px) {
+  .social ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .social-btn {
@@ -462,6 +470,7 @@ body.menu-open {
   outline-offset: 3px;
 }
 
+.facebook  { --brand: #0866ff; }
 .instagram { --brand: #e4405f; }
 .tiktok    { --brand: #000000; }
 .youtube   { --brand: #ff0000; }
@@ -892,21 +901,6 @@ html:not(.js) .detail {
   margin: 3rem auto 0;
   padding-top: 2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.photos h2 {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.photos-hint {
-  margin: 0.4rem 0 1.25rem;
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.75);
 }
 
 .reel-wrap {
